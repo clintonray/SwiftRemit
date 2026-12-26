@@ -109,7 +109,7 @@ const CONTRACT_ERRORS: &[(u32, &str)] = &[
     (84, "DisputeWindowTooLong"),
     (85, "EscrowNotYetExpired"),
     (86, "TokenNotSep41"),
-    (91, "InvalidProcessingTimeout"),
+    (91, "InvalidEscrowTtl"),
 ];
 
 const ABI_JSON: &str = include_str!("../abi/swiftremit-v1.json");
@@ -342,7 +342,7 @@ fn code_of(error: ContractError) -> u32 {
         ContractError::DisputeWindowTooLong => 84,
         ContractError::EscrowNotYetExpired => 85,
         ContractError::TokenNotSep41 => 86,
-        ContractError::InvalidProcessingTimeout => 91,
+        ContractError::InvalidEscrowTtl => 91,
     }
 }
 
@@ -439,7 +439,7 @@ fn contract_error_variants_are_all_enumerated() {
             "AdminProposalExpired" => ContractError::AdminProposalExpired,
             "ProcessingTimeoutNotReached" => ContractError::ProcessingTimeoutNotReached,
             "TokenNotSep41" => ContractError::TokenNotSep41,
-            "InvalidProcessingTimeout" => ContractError::InvalidProcessingTimeout,
+            "InvalidEscrowTtl" => ContractError::InvalidEscrowTtl,
             other => {
                 mismatches.push(format!("unknown variant name in table: {other}"));
                 continue;

@@ -88,4 +88,5 @@ export enum ErrorCode {
   AdminProposalExpired = 87,
   ProcessingTimeoutNotReached = 88,
   TokenNotSep41 = 89,
+  AbortMigration = 90,
 }

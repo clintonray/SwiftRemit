@@ -639,6 +639,13 @@ impl ErrorHandler {
                 ErrorSeverity::Low,
             ),
 
+            ContractError::InvalidEscrowTtl => (
+                91,
+                SorobanString::from_str(env, "Escrow TTL is invalid"),
+                ErrorCategory::Validation,
+                ErrorSeverity::Low,
+            ),
+
             _ => (
                 999,
                 SorobanString::from_str(env, "Unknown error"),
